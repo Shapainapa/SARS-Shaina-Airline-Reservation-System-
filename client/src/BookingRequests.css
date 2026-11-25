@@ -1,0 +1,119 @@
+.booking-requests-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+.booking-request-notice {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px 17px;
+  border: 1px solid #d9e9dc;
+  border-radius: 16px;
+  background: linear-gradient(110deg, #f0eaff 0%, #eff8f0 100%);
+  box-shadow: 0 7px 20px rgba(87, 113, 91, .07);
+}
+.booking-request-notice-icon {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 12px;
+  color: #7155b0;
+  background: rgba(255,255,255,.8);
+}
+.booking-request-notice > span:nth-child(2) {
+  display: grid;
+  gap: 4px;
+  flex: 1;
+}
+.booking-request-notice strong {
+  color: #44345f;
+  font-size: 13px;
+  font-weight: 850;
+}
+.booking-request-notice small {
+  color: #7d7589;
+  font-size: 11px;
+  line-height: 1.45;
+}
+.booking-request-notice-count {
+  min-width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(135deg, #7959c5, #78ad86);
+  font-size: 13px;
+  font-weight: 900;
+}
+.booking-request-card {
+  padding: 21px;
+  border-bottom: 1px solid #eee7f4;
+  background: rgba(255,255,255,.72);
+  transition: background .2s ease, box-shadow .2s ease;
+}
+.booking-request-card:last-child { border-bottom: 0; }
+.booking-request-card.is-pending {
+  background: linear-gradient(110deg, rgba(244,239,255,.65), rgba(240,248,241,.55));
+}
+.booking-request-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 13px;
+}
+.booking-request-card-head > div p {
+  margin: 5px 0 0;
+  color: #81788d;
+  font-size: 12px;
+}
+.booking-request-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 850;
+  text-transform: capitalize;
+  background: #f0edf5;
+  color: #766a85;
+}
+.booking-request-status.pending {
+  color: #7655ad;
+  background: #eee7fb;
+  border: 1px solid #e0d4f3;
+}
+.booking-request-status.approved {
+  color: #4f805e;
+  background: #e7f4e9;
+}
+.booking-request-status.rejected {
+  color: #a35f68;
+  background: #faecee;
+}
+.booking-request-card > p {
+  margin: 8px 0;
+  color: #62596e;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.booking-request-card > p strong {
+  color: #443653;
+}
+.booking-request-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+@media (max-width: 600px) {
+  .booking-request-card { padding: 15px; }
+  .booking-request-notice { padding: 12px; }
+  .booking-request-notice small { font-size: 10px; }
+}
