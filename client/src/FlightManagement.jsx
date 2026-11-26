@@ -18,6 +18,10 @@ import {
 const API_URL =
   import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
+  const today = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Asia/Manila",
+}).format(new Date());
+
 const EMPTY_FORM = {
   flightNumber: "",
   airline: "Shaina Airlines",
@@ -228,6 +232,11 @@ useEffect(() => {
     event.preventDefault();
     setError("");
     setSuccess("");
+
+    if (!editingFlight && form.departureDate < today) {
+      setError("Flight date cannot be in the past.");
+      return;
+    }
 
     if (form.originCode.trim().toUpperCase() ===
         form.destinationCode.trim().toUpperCase()) {
@@ -599,6 +608,7 @@ useEffect(() => {
                   <input
                     type="date"
                     name="departureDate"
+                    min={today}
                     value={form.departureDate}
                     onChange={handleChange}
                     required

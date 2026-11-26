@@ -261,6 +261,17 @@ exports.getFlightById = async (req, res) => {
 exports.createFlight = async (req, res) => {
   try {
     const flight = await Flight.create(req.body);
+    const today = getPhilippineDate();
+
+    if (
+      !isValidDateString(req.body.departureDate) ||
+      req.body.departureDate < today
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Flight date cannot be in the past.",
+      });
+    }
 
     return res.status(201).json({
       success: true,
